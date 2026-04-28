@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 Python Interativo + Quiz | Aprenda Programação</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            font-family: 'Segoe UI', 'Fira Code', monospace, system-ui;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #fbbf24;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .code-panel {
+            background: #0f172a;
+            border-radius: 1rem;
+            border: 1px solid #334155;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            background: #1e293b;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .panel-header h2 {
+            color: #60a5fa;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .copy-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #2563eb;
+            transform: scale(1.02);
+        }
+
+        .copy-btn.copied {
+            background: #10b981;
+        }
+
+        pre {
+            background: #0a0f1a;
+            padding: 1.5rem;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+            margin: 0;
+        }
+
+        code {
+            font-family: inherit;
+        }
+
+        .quiz-panel {
+            background: #0f172a;
+            border-radius: 1rem;
+            border: 1px solid #334155;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .quiz-header {
+            background: #1e293b;
+            padding: 1rem;
+            border-bottom: 1px solid #334155;
+        }
+
+        .quiz-header h2 {
+            color: #fbbf24;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .progress-bar {
+            background: #334155;
+            height: 4px;
+            border-radius: 2px;
+            margin-top: 0.8rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #fbbf24;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .questions-container {
+            flex: 1;
+            padding: 1.5rem;
+            max-height: 550px;
+            overflow-y: auto;
+        }
+
+        .question-card {
+            background: #1e293b;
+            border-radius: 0.8rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 3px solid #3b82f6;
+        }
+
+        .question-text {
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.3rem;
+            border-radius: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .option:hover {
+            background: #334155;
+        }
+
+        .option input {
+            cursor: pointer;
+            accent-color: #3b82f6;
+        }
+
+        .option label {
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .quiz-footer {
+            background: #1e293b;
+            padding: 1rem;
+            border-top: 1px solid #334155;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-submit {
+            background: #fbbf24;
+            color: #1e293b;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: #f59e0b;
+            transform: translateY(-1px);
+        }
+
+        .btn-reset {
+            background: #475569;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-reset:hover {
+            background: #334155;
+        }
+
+        .results-area {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            background: #0f172a;
+            border-top: 2px solid #334155;
+            display: none;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .results-area.show {
+            display: block;
+        }
+
+        .score-badge {
+            background: #fbbf24;
+            color: #1e293b;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .answer-detail {
+            background: #1e293b;
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .answer-correct {
+            border-left: 3px solid #10b981;
+        }
+
+        .answer-wrong {
+            border-left: 3px solid #ef4444;
+        }
+
+        .correct-text {
+            color: #10b981;
+        }
+
+        .wrong-text {
+            color: #ef4444;
+        }
+
+        @media (max-width: 900px) {
+            .split-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🐍 Python + Quiz Interativo</h1>
+    <div class="subtitle">📖 Analise o código Python e responda o questionário</div>
+
+    <div class="split-layout">
+        <div class="code-panel">
+            <div class="panel-header">
+                <h2>📜 CÓDIGO PYTHON</h2>
+                <button class="copy-btn" id="copyBtn">📋 COPIAR CÓDIGO</button>
+            </div>
+            <pre id="pythonCode"><code># ============================================
+# PROGRAMA: SISTEMA DE NOTAS ESCOLARES
+# ============================================
+
+def calcular_media(nota1, nota2, nota3):
+    """Função que calcula a média de 3 notas"""
+    soma = nota1 + nota2 + nota3
+    media = soma / 3
+    return media
+
+
+def verificar_situacao(media):
+    """Função que verifica se o aluno foi aprovado"""
+    if media >= 7:
+        return "Aprovado!"
+    elif media >= 5:
+        return "Recuperação"
+    else:
+        return "Reprovado"
+
+
+def main():
+    # Variáveis para armazenar as notas
+    nome_aluno = input("Digite o nome do aluno: ")
+    
+    # Loop para garantir notas válidas
+    for i in range(1, 4):
+        while True:
+            nota = float(input(f"Digite a {i}ª nota (0-10): "))
+            if 0 <= nota <= 10:
+                if i == 1:
+                    nota1 = nota
+                elif i == 2:
+                    nota2 = nota
+                else:
+                    nota3 = nota
+                break
+            else:
+                print("Nota inválida! Digite um valor entre 0 e 10.")
+    
+    # Chamando a função para calcular a média
+    media_final = calcular_media(nota1, nota2, nota3)
+    
+    # Chamando a função para verificar a situação
+    situacao = verificar_situacao(media_final)
+    
+    # Exibindo o resultado final
+    print("\n" + "="*30)
+    print(f"Aluno: {nome_aluno}")
+    print(f"Média final: {media_final:.1f}")
+    print(f"Situação: {situacao}")
+    print("="*30)
+
+
+# Chamando a função principal
+if __name__ == "__main__":
+    main()</code></pre>
+        </div>
+
+        <div class="quiz-panel">
+            <div class="quiz-header">
+                <h2>📝 QUESTIONÁRIO</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="questions-container" id="questionsContainer"></div>
+
+            <div class="quiz-footer">
+                <button class="btn-submit" id="submitBtn">✅ CORRIGIR RESPOSTAS</button>
+                <button class="btn-reset" id="resetBtn">🔄 LIMPAR TUDO</button>
+            </div>
+
+            <div id="resultsArea" class="results-area"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ============================================
+    // QUESTIONÁRIO - ANÁLISE CORRETA DO CÓDIGO
+    // ============================================
+    // ANÁLISE TÉCNICA CORRETA (didaticamente adequada):
+    // 
+    // VARIÁVEIS (8 no total): 
+    // - nome_aluno, i, nota, nota1, nota2, nota3, media_final, situacao
+    //
+    // ESTRUTURAS CONDICIONAIS (3 blocos if/elif/else):
+    // - Bloco 1: if/elif/else da função verificar_situacao (linhas 13-16)
+    // - Bloco 2: if da validação da nota (linha 29)
+    // - Bloco 3: if/elif/else para atribuir nota1, nota2, nota3 (linhas 30-34)
+    //
+    // REPETIÇÕES (2 estruturas):
+    // - for i in range(1,4) (linha 26)
+    // - while True (linha 28)
+    //
+    // FUNÇÕES (2 funções):
+    // - calcular_media() (linha 5)
+    // - verificar_situacao() (linha 11)
+
+    const questions = [
+        {
+            id: 1,
+            text: "Quantas VARIÁVEIS (incluindo a variável de controle do FOR) foram criadas no código?",
+            options: ["5 variáveis", "6 variáveis", "7 variáveis", "8 variáveis"],
+            correct: 3, // índice 3 = "8 variáveis"
+            explanation: "Variáveis criadas: nome_aluno, i (do for), nota, nota1, nota2, nota3, media_final, situacao → TOTAL: 8 variáveis!"
+        },
+        {
+            id: 2,
+            text: "Quantas ESTRUTURAS CONDICIONAIS (blocos if/elif/else) existem no código?",
+            options: ["2 condicionais", "3 condicionais", "5 condicionais", "7 condicionais"],
+            correct: 1, // "3 condicionais" - abordagem didaticamente correta
+            explanation: "Cada bloco if/elif/else conta como UMA estrutura condicional. Temos 3 blocos: 1) if/elif/else da média (aprovado/recuperação/reprovado), 2) if de validação da nota, 3) if/elif/else para atribuir nota1/nota2/nota3. TOTAL: 3 estruturas condicionais!"
+        },
+        {
+            id: 3,
+            text: "Quantas ESTRUTURAS DE REPETIÇÃO existem no código?",
+            options: ["1 repetição", "2 repetições", "3 repetições", "4 repetições"],
+            correct: 1, // "2 repetições"
+            explanation: "Repetições: 1) for i in range(1,4), 2) while True → TOTAL: 2 estruturas de repetição"
+        },
+        {
+            id: 4,
+            text: "Quantas FUNÇÕES foram definidas no código (excluindo a main)?",
+            options: ["1 função", "2 funções", "3 funções", "4 funções"],
+            correct: 1, // "2 funções"
+            explanation: "Funções definidas: calcular_media() e verificar_situacao() → TOTAL: 2 funções"
+        },
+        {
+            id: 5,
+            text: "O que a CONDIÇÃO 'if media >= 7' verifica?",
+            options: [
+                "Se a média é maior que 7",
+                "Se a média é maior ou igual a 7",
+                "Se a média é menor que 7",
+                "Se a média é igual a 7"
+            ],
+            correct: 1, // "maior ou igual a 7"
+            explanation: "O operador '>=' significa 'maior ou igual'. Então verifica se a média é maior ou igual a 7."
+        },
+        {
+            id: 6,
+            text: "O que a VARIÁVEL 'i' (do FOR) representa?",
+            options: [
+                "O nome do aluno",
+                "A nota do aluno",
+                "O número da iteração (1, 2, 3)",
+                "A média final"
+            ],
+            correct: 2, // "O número da iteração"
+            explanation: "A variável 'i' no 'for i in range(1,4)' recebe os valores 1, 2 e 3, representando qual nota está sendo lida (1ª, 2ª ou 3ª nota)."
+        },
+        {
+            id: 7,
+            text: "O que a VARIÁVEL 'media_final' armazena?",
+            options: [
+                "A soma das notas",
+                "A média calculada pela função calcular_media()",
+                "O nome do aluno",
+                "A situação do aluno"
+            ],
+            correct: 1, // "A média calculada"
+            explanation: "media_final = calcular_media(nota1, nota2, nota3) → armazena o retorno da função, que é a média das 3 notas."
+        },
+        {
+            id: 8,
+            text: "Qual a função da ESTRUTURA 'while True' dentro do código?",
+            options: [
+                "Repetir o código para sempre",
+                "Garantir que o usuário digite uma nota válida (entre 0 e 10)",
+                "Calcular a média das notas",
+                "Exibir o resultado final"
+            ],
+            correct: 1, // "Garantir nota válida"
+            explanation: "O while True só é interrompido (break) quando o usuário digita uma nota entre 0 e 10. Garante a validação da entrada."
+        },
+        {
+            id: 9,
+            text: "O que a FUNÇÃO 'verificar_situacao(media)' retorna quando a média é 6.5?",
+            options: ["Aprovado!", "Recuperação", "Reprovado", "Nenhum dos acima"],
+            correct: 1, // "Recuperação"
+            explanation: "Média 6.5 é >= 5 e < 7 → entra no 'elif media >= 5' → retorna 'Recuperação'"
+        },
+        {
+            id: 10,
+            text: "Qual o objetivo da FUNÇÃO 'calcular_media(nota1, nota2, nota3)'?",
+            options: [
+                "Somar as 3 notas",
+                "Multiplicar as 3 notas",
+                "Calcular a média aritmética das 3 notas",
+                "Verificar se o aluno foi aprovado"
+            ],
+            correct: 2, // "Calcular média aritmética"
+            explanation: "A função soma as três notas (nota1+nota2+nota3) e divide por 3 para calcular a média aritmética."
+        }
+    ];
+
+    // Estado do quiz
+    let userAnswers = new Array(questions.length).fill(null);
+    let quizSubmitted = false;
+
+    // Renderizar perguntas (sem mostrar respostas corretas)
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = '';
+        
+        questions.forEach((q, idx) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question-card';
+            questionDiv.innerHTML = `
+                <div class="question-text">${idx+1}. ${q.text}</div>
+                <div class="options" id="options-${idx}">
+                    ${q.options.map((opt, optIdx) => `
+                        <div class="option">
+                            <input type="radio" name="q${idx}" id="q${idx}_opt${optIdx}" value="${optIdx}" ${userAnswers[idx] === optIdx ? 'checked' : ''} ${quizSubmitted ? 'disabled' : ''}>
+                            <label for="q${idx}_opt${optIdx}">${String.fromCharCode(65+optIdx)}) ${opt}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            container.appendChild(questionDiv);
+        });
+
+        if (!quizSubmitted) {
+            for (let i = 0; i < questions.length; i++) {
+                const radios = document.querySelectorAll(`input[name="q${i}"]`);
+                radios.forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        userAnswers[i] = parseInt(e.target.value);
+                        updateProgress();
+                    });
+                });
+            }
+        }
+    }
+
+    function updateProgress() {
+        const answered = userAnswers.filter(a => a !== null).length;
+        const percent = (answered / questions.length) * 100;
+        document.getElementById('progressFill').style.width = `${percent}%`;
+    }
+
+    function submitQuiz() {
+        if (quizSubmitted) {
+            alert("Você já corrigiu o quiz! Clique em 'LIMPAR TUDO' para refazer.");
+            return;
+        }
+
+        const unanswered = userAnswers.some(a => a === null);
+        if (unanswered) {
+            alert(`⚠️ Você ainda não respondeu todas as perguntas!\nResponda todas as ${questions.length} questões antes de corrigir.`);
+            return;
+        }
+
+        let score = 0;
+        const results = [];
+        
+        for (let i = 0; i < questions.length; i++) {
+            const isCorrect = (userAnswers[i] === questions[i].correct);
+            if (isCorrect) score++;
+            results.push({
+                correct: isCorrect,
+                question: questions[i],
+                userAnswer: userAnswers[i],
+                userLetter: String.fromCharCode(65 + userAnswers[i]),
+                userText: questions[i].options[userAnswers[i]],
+                correctLetter: String.fromCharCode(65 + questions[i].correct),
+                correctText: questions[i].options[questions[i].correct]
+            });
+        }
+        
+        quizSubmitted = true;
+        
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.disabled = true;
+        });
+        
+        const resultsArea = document.getElementById('resultsArea');
+        const percentScore = (score / questions.length) * 100;
+        
+        let resultsHtml = `
+            <div class="score-badge">
+                🎯 VOCÊ ACERTOU ${score} DE ${questions.length} PERGUNTAS (${percentScore}%)
+                ${score === questions.length ? '<br>🏆 PARABÉNS! VOCÊ DOMINOU O CÓDIGO! 🏆' : ''}
+            </div>
+            <div style="margin-bottom: 0.5rem; font-weight: bold;">📋 GABARITO DETALHADO:</div>
+        `;
+        
+        results.forEach((result, idx) => {
+            resultsHtml += `
+                <div class="answer-detail ${result.correct ? 'answer-correct' : 'answer-wrong'}">
+                    <div><strong>${idx+1}. ${result.question.text}</strong></div>
+                    <div>📌 Sua resposta: ${result.userLetter}) ${result.userText}</div>
+                    <div class="${result.correct ? 'correct-text' : 'wrong-text'}">
+                        ✅ Resposta correta: ${result.correctLetter}) ${result.correctText}
+                    </div>
+                    <div style="font-size: 0.75rem; margin-top: 0.3rem; color: #94a3b8;">
+                        💡 ${result.question.explanation}
+                    </div>
+                </div>
+            `;
+        });
+        
+        resultsArea.innerHTML = resultsHtml;
+        resultsArea.classList.add('show');
+    }
+
+    function resetQuiz() {
+        userAnswers = new Array(questions.length).fill(null);
+        quizSubmitted = false;
+        
+        const resultsArea = document.getElementById('resultsArea');
+        resultsArea.innerHTML = '';
+        resultsArea.classList.remove('show');
+        
+        renderQuestions();
+        updateProgress();
+    }
+    
+    function copyCode() {
+        const codeElement = document.getElementById('pythonCode');
+        const codeText = codeElement.innerText;
+        
+        navigator.clipboard.writeText(codeText).then(() => {
+            const copyBtn = document.getElementById('copyBtn');
+            const originalText = copyBtn.innerHTML;
+            copyBtn.innerHTML = '✅ COPIADO!';
+            copyBtn.classList.add('copied');
+            setTimeout(() => {
+                copyBtn.innerHTML = originalText;
+                copyBtn.classList.remove('copied');
+            }, 2000);
+        }).catch(err => {
+            alert('Erro ao copiar código: ' + err);
+        });
+    }
+    
+    document.getElementById('copyBtn').addEventListener('click', copyCode);
+    document.getElementById('submitBtn').addEventListener('click', submitQuiz);
+    document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+    
+    renderQuestions();
+    updateProgress();
+</script>
+</body>
+</html>
