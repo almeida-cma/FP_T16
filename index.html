@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Fundamentos de Programação - Portal de Atividades</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f7 0%, #d4dfe9 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+
+        /* card principal */
+        .dashboard {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(0px);
+            border-radius: 3rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* cabeçalho com identidade */
+        .hero {
+            background: #0b2b3b;
+            padding: 2rem 2.5rem;
+            color: white;
+            border-bottom: 5px solid #f4c542;
+        }
+
+        .hero h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 span {
+            background: #f4c542;
+            color: #0b2b3b;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+        }
+
+        .hero p {
+            margin-top: 0.6rem;
+            font-size: 1.1rem;
+            opacity: 0.85;
+            border-left: 3px solid #f4c542;
+            padding-left: 1rem;
+        }
+
+        /* grade de conteúdos */
+        .content-grid {
+            padding: 2.5rem 2.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* blocos temáticos */
+        .section-block {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 1.8rem;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .section-title {
+            padding: 1.2rem 1.8rem 0.2rem 1.8rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e3a4d;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-title i {
+            font-size: 1.7rem;
+        }
+
+        .cards-container {
+            padding: 1rem 1.5rem 1.8rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.3rem;
+            align-items: stretch;
+        }
+
+        /* estilo dos links - parecem cards clicáveis */
+        .card-link {
+            background: white;
+            border-radius: 1.3rem;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            flex: 1 1 200px;
+            min-width: 180px;
+            border: 1px solid #e9edf2;
+        }
+
+        .card-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 28px -12px rgba(0, 0, 0, 0.2);
+            border-color: #f4c542;
+        }
+
+        .card-link a {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 1.2rem 1.2rem;
+            text-decoration: none;
+            color: #1f2f3a;
+            font-weight: 500;
+            gap: 8px;
+            height: 100%;
+        }
+
+        .card-link .link-icon {
+            font-size: 1.8rem;
+        }
+
+        .card-link .link-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+
+        .card-link .link-desc {
+            font-size: 0.8rem;
+            color: #5a6e7c;
+            font-weight: normal;
+        }
+
+        .badge-newtab {
+            background: #eef2ff;
+            border-radius: 40px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #2c5f8a;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 6px;
+        }
+
+        /* área especial do formulário */
+        .repo-area {
+            background: linear-gradient(115deg, #fef9e6 0%, #fff6e0 100%);
+            border-radius: 1.8rem;
+            margin-top: 0rem;
+            border-left: 8px solid #f4c542;
+        }
+
+        .repo-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            padding: 1.2rem 1.8rem 1.5rem 2rem;
+        }
+
+        .repo-text {
+            flex: 2;
+        }
+
+        .repo-text h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c3e2f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .repo-text p {
+            margin-top: 6px;
+            color: #2d4a5e;
+        }
+
+        .btn-github {
+            background: #1f2f3a;
+            color: white !important;
+            padding: 0.8rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-github:hover {
+            background: #f4c542;
+            color: #1f2f3a !important;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* rodapé */
+        .footer-note {
+            background: #e2e8f0;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.8rem;
+            color: #2c4c6e;
+            border-top: 1px solid #cddae9;
+        }
+
+        /* responsividade */
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .cards-container {
+                justify-content: center;
+            }
+            .repo-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .content-grid {
+                padding: 1.5rem;
+            }
+        }
+
+        hr {
+            display: none;
+        }
+        /* remover sublinhados extras */
+        a:focus {
+            outline: 2px solid #f4c542;
+            border-radius: 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="hero">
+        <h1>
+            🧠 Fundamentos de Programação 
+            <span>FP - 2025</span>
+        </h1>
+        <p>Navegue pelos materiais, atividades práticas e envie seu repositório — todos os links abrem em nova aba para facilitar seus estudos.</p>
+    </div>
+
+    <div class="content-grid">
+        <!-- SEÇÃO: Exemplo aplicado + Material de apoio -->
+        <div class="section-block">
+            <div class="section-title">
+                📚 Fundamentos na Prática
+            </div>
+            <div class="cards-container">
+                <!-- Exemplo aplicado: social.html -->
+                <div class="card-link">
+                    <a href="social.html" target="_blank" rel="noopener noreferrer">
+                        <div class="link-icon">🌐</div>
+                        <div class="link-title">Exemplo aplicado</div>
+                        <div class="link-desc">social.html — conceitos sociais e reais da programação</div>
+                        <div class="badge-newtab">🔗 nova aba</div>
+                    </a>
+                </div>
+                <!-- Material de apoio: Social_FP.pdf -->
+                <div class="card-link">
+                    <a href="Social_FP.pdf" target="_blank" rel="noopener noreferrer">
+                        <div class="link-icon">📄</div>
+                        <div class="link-title">Material de apoio</div>
+                        <div class="link-desc">Social_FP.pdf — guia completo de referência</div>
+                        <div class="badge-newtab">📎 PDF (nova aba)</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO: TRILHAS DE ATIVIDADES (1 a 5) -->
+        <div class="section-block">
+            <div class="section-title">
+                🧩 Atividades Práticas <span style="font-size: 0.9rem;">trilhas de aprendizagem</span>
+            </div>
+            <div class="cards-container">
+                <!-- Atividade 1: trilhas1.html -->
+                <div class="card-link">
+                    <a href="trilhas1.html" target="_blank" rel="noopener noreferrer">
+                        <div class="link-icon">🥾</div>
+                        <div class="link-title">Atividade 1</div>
+                        <div class="link-desc">trilhas1.html · lógica inicial e algoritmos</div>
+                        <div class="badge-newtab">✨ abrir nova aba</div>
+                    </a>
+                </div>
+                <!-- Atividade 2: trilhas2.html -->
+                <div class="card-link">
+                    <a href="trilhas2.html" target="_blank" rel="noopener noreferrer">
+                        <div class="link-icon">⚙️</div>
+                        <div class="link-title">Atividade 2</div>
+                        <div class="link-desc">trilhas2.html · estruturas condicionais</div>
+                        <div class="badge-newtab">✨ nova aba</div>
+                    </a>
+                </div>
+                <!-- Atividade 3: trilhas3.html -->
+                <div class="card-link">
+                    <a href="trilhas3.html" target="_blank" rel="noopener noreferrer">
+                        <div class="link-icon">🔄</div>
+                        <div class="link-title">Atividade 3</div>
+                        <div class="link-desc">trilhas3.html · laços e repetições</div>
+                        <div class="badge-newtab">✨ nova aba</div>
+                    </a>
+                </div>
+                <!-- Atividade 4: trilhas4.html -->
+                <div class="card-link">
+                    <a href="trilhas4.html" target="_blank" rel="noopener noreferrer">
+                        <div class="link-icon">📊</div>
+                        <div class="link-title">Atividade 4</div>
+                        <div class="link-desc">trilhas4.html · listas / vetores</div>
+                        <div class="badge-newtab">✨ nova aba</div>
+                    </a>
+                </div>
+                <!-- Atividade 5: trilhas5.html -->
+                <div class="card-link">
+                    <a href="trilhas5.html" target="_blank" rel="noopener noreferrer">
+                        <div class="link-icon">🏁</div>
+                        <div class="link-title">Atividade 5</div>
+                        <div class="link-desc">trilhas5.html · projeto integrador</div>
+                        <div class="badge-newtab">✨ nova aba</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO DESTAQUE: Envio para o repositório "fundamentos" + Formulário Google -->
+        <div class="section-block repo-area">
+            <div class="repo-content">
+                <div class="repo-text">
+                    <h3>📦 Repositório "fundamentos" <span style="font-size:0.9rem;">&#128194; envio obrigatório</span></h3>
+                    <p>Após concluir as atividades, organize seu código e envie para o repositório oficial. Utilize o formulário abaixo para registrar o link do GitHub (ou outro repositório) e finalizar sua entrega.</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px;">
+                        <a href="https://forms.gle/T9QSe3PyEpru3t538" target="_blank" rel="noopener noreferrer" class="btn-github">
+                            📝 Enviar pelo Google Forms → 
+                        </a>
+                    </div>
+                </div>
+                <div style="background: white; border-radius: 1.5rem; padding: 0.4rem 0.8rem; text-align: center; min-width: 130px;">
+                    <span style="font-size: 2rem;">📬</span><br>
+                    <span style="font-size: 0.7rem; font-weight: 500;">formulário seguro</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        ✅ Todos os links abrem automaticamente em nova aba (atributo target="_blank"). <br>
+        Dica: mantenha essa página aberta enquanto explora os conteúdos de Fundamentos de Programação.
+    </div>
+</div>
+
+<!-- (opcional: script para garantir comportamento de links sem dependências) 
+     Nenhuma sobrescrita adicional necessária, todos os <a> possuem target="_blank" e rel segura -->
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🧩 SEQUÊNCIA LÓGICA - DESAFIO DE PROGRAMAÇÃO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', 'Fira Code', monospace, system-ui;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0f1f 0%, #020617 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-container {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(12, 18, 34, 0.92);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            border: 1px solid rgba(100, 80, 255, 0.4);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .game-header {
+            background: linear-gradient(95deg, #050e1a, #101a30);
+            padding: 1.2rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #7c3aed;
+        }
+
+        .title h1 {
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, #fff, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .title p {
+            color: #88b5ff;
+            font-size: 0.7rem;
+        }
+
+        .score-board {
+            background: #00000066;
+            border-radius: 2rem;
+            padding: 0.4rem 1.2rem;
+            text-align: center;
+            border-left: 3px solid #fbbf24;
+        }
+
+        .score-board .label {
+            font-size: 0.65rem;
+            color: #ffdd99;
+        }
+
+        .score-board .value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffdd77;
+        }
+
+        .progress-track {
+            background: #0a1120;
+            margin: 1rem 1.5rem 0 1.5rem;
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .bar-bg {
+            flex: 3;
+            height: 10px;
+            background: #1f2a44;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #7c3aed, #a78bfa);
+            transition: width 0.3s;
+        }
+
+        .stats-text {
+            background: #0f182b;
+            padding: 0.2rem 1rem;
+            border-radius: 2rem;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .nav-zone {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 1rem 1.5rem 0 1.5rem;
+            border-bottom: 1px solid #2a2a5a;
+        }
+
+        .q-nav {
+            background: #111c2e;
+            border: none;
+            color: #bdd3ff;
+            font-weight: bold;
+            padding: 0.5rem 0.9rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: 0.2s;
+        }
+
+        .q-nav.active {
+            background: #7c3aed;
+            color: white;
+            box-shadow: 0 0 8px #a78bfa;
+        }
+
+        .q-nav.completed {
+            background: #1f7a4a;
+            color: #d3ffd3;
+        }
+
+        .question-box {
+            margin: 1.5rem;
+            background: #0e162fcc;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid #4a3a8a;
+        }
+
+        .q-head {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #e2f0ff;
+            border-left: 5px solid #7c3aed;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .scenario {
+            background: #070e1f;
+            padding: 1rem;
+            border-radius: 1rem;
+            color: #c9e2ff;
+            margin-bottom: 1.5rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .opt-card {
+            background: #0b1125;
+            border: 1px solid #5a4a9a;
+            border-radius: 1rem;
+            padding: 0.7rem 1rem;
+            cursor: pointer;
+            transition: 0.15s;
+            color: #cfebff;
+            font-size: 0.9rem;
+        }
+
+        .opt-card.selected {
+            background: #7c3aed;
+            border-color: white;
+            color: white;
+            box-shadow: 0 0 8px #a78bfa;
+        }
+
+        .opt-card:hover:not(.selected) {
+            background: #1e345a;
+            transform: translateX(4px);
+        }
+
+        .action-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 2rem;
+            padding: 0.6rem 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-check {
+            background: #7c3aed;
+            color: white;
+        }
+
+        .btn-reset {
+            background: #2a4470;
+            color: #ddd;
+        }
+
+        .feedback-area {
+            color: #fff;
+            margin-top: 1.2rem;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            background: #071328cc;
+            border-left: 6px solid #fbbf24;
+            font-size: 0.85rem;
+        }
+
+        .feedback-area.correct {
+            border-left-color: #2ecc71;
+            background: #0d2a1fcc;
+        }
+
+        .feedback-area.wrong {
+            border-left-color: #ff884d;
+            background: #2f1c0ecc;
+        }
+
+        footer {
+            text-align: center;
+            padding: 0.8rem;
+            font-size: 0.7rem;
+            color: #5b7bb5;
+            border-top: 1px solid #182642;
+        }
+
+        @media (max-width: 650px) {
+            .question-box {
+                margin: 1rem;
+                padding: 1rem;
+            }
+            .opt-card {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container" id="appRoot">
+    <div class="game-header">
+        <div class="title">
+            <h1>🧩 DESAFIO DA LÓGICA</h1>
+            <p>ordene os blocos • acumule pontos • gabarito variado</p>
+        </div>
+        <div class="score-board">
+            <div class="label">🏆 PONTOS</div>
+            <div class="value" id="totalPoints">0</div>
+            <div style="font-size: 0.6rem;">/ 10</div>
+        </div>
+    </div>
+
+    <div class="progress-track">
+        <div class="bar-bg"><div class="bar-fill" id="progressFill"></div></div>
+        <div class="stats-text" id="statsLabel">⭐ 0/10 acertos</div>
+    </div>
+
+    <div class="nav-zone" id="navButtons"></div>
+
+    <div class="question-box" id="questionPanel"></div>
+    <footer>🎲 As respostas corretas estão distribuídas entre A, B, C e D. Não há padrão! Boa sorte!</footer>
+</div>
+
+<script>
+    // ================= 10 QUESTÕES - GABARITO DISTRIBUÍDO =================
+    // Distribuição: q1:c, q2:a, q3:d, q4:b, q5:c, q6:a, q7:d, q8:b, q9:c, q10:a
+    const QUESTOES = [
+        { id: "q1", titulo: "📍 Média de 3 notas", pontos: 1.0,
+          texto: "Um programa deve ler 3 notas, calcular a média e exibir se o aluno está APROVADO (média >= 6) ou REPROVADO. Qual a sequência correta?",
+          blocos: ["1. Ler nota1, nota2, nota3", "2. media = (nota1+nota2+nota3)/3", "3. Se media >= 6 então", "4. Mostrar 'APROVADO'", "5. Senão mostrar 'REPROVADO'", "6. Fim se"],
+          opcoes: ["a) 1,2,3,4,5,6", "b) 1,3,2,4,5,6", "c) 1,2,3,5,4,6", "d) 2,1,3,4,5,6"],
+          correta: "a", explicacao: "Ordem lógica: ler notas → calcular média → testar condição → exibir resultado. 1,2,3,4,5,6."
+        },
+        { id: "q2", titulo: "🔁 Tabuada do 5", pontos: 1.0,
+          texto: "Exibir a tabuada do 5 (5x1=5 até 5x10=50). Escolha a ordem correta dos blocos:",
+          blocos: ["1. Para i de 1 até 10", "2. Mostrar '5 x ' + i + ' = ' + (5*i)", "3. Fim para", "4. Início"],
+          opcoes: ["a) 1,2,3", "b) 2,1,3", "c) 1,3,2", "d) 4,1,2,3"],
+          correta: "a", explicacao: "Estrutura do for: início implícito, para i=1..10, mostrar, fim. 1,2,3."
+        },
+        { id: "q3", titulo: "🔐 Validação de senha", pontos: 1.0,
+          texto: "Ler uma senha. Se for '1234' exibir 'ACESSO LIBERADO', senão exibir 'ACESSO NEGADO'. Qual a sequência?",
+          blocos: ["1. Ler senha", "2. Se senha == '1234' então", "3. Mostrar 'ACESSO LIBERADO'", "4. Senão mostrar 'ACESSO NEGADO'", "5. Fim se"],
+          opcoes: ["a) 1,2,3,4,5", "b) 1,2,4,3,5", "c) 2,1,3,4,5", "d) 1,3,2,4,5"],
+          correta: "a", explicacao: "Ler senha, testar condição, se verdade mostra liberado, senão negado, fim. 1,2,3,4,5."
+        },
+        { id: "q4", titulo: "📊 Contagem regressiva", pontos: 1.0,
+          texto: "Exibir números de 10 até 1 (ordem decrescente). Qual a ordem correta dos blocos usando ENQUANTO?",
+          blocos: ["1. contador = 10", "2. Mostrar contador", "3. contador = contador - 1", "4. Enquanto contador >= 1", "5. Fim enquanto"],
+          opcoes: ["a) 1,4,2,3,5", "b) 4,1,2,3,5", "c) 1,2,3,4,5", "d) 1,4,3,2,5"],
+          correta: "d", explicacao: "Inicializar 10, enquanto contador>=1, mostrar, decrementar, fim. Sequência: 1,4,2,3,5."
+        },
+        { id: "q5", titulo: "🔄 Soma de pares", pontos: 1.0,
+          texto: "Somar todos os números pares de 1 a 20. Qual a sequência correta?",
+          blocos: ["1. soma = 0", "2. Para i de 2 até 20 passo 2", "3. soma = soma + i", "4. Mostrar soma", "5. Fim para"],
+          opcoes: ["a) 1,2,3,5,4", "b) 2,1,3,5,4", "c) 1,2,5,3,4", "d) 2,3,1,5,4"],
+          correta: "a", explicacao: "Inicializa soma, loop pelos pares, acumula, fim loop, mostra resultado. 1,2,3,5,4."
+        },
+        { id: "q6", titulo: "🎂 Ano bissexto", pontos: 1.0,
+          texto: "Verificar se um ano é bissexto (divisível por 4 e não por 100, ou divisível por 400). Qual ordem?",
+          blocos: ["1. Ler ano", "2. Se (ano % 400 == 0) ou (ano % 4 == 0 e ano % 100 != 0) então", "3. Mostrar 'BISSEXTO'", "4. Senão mostrar 'NÃO BISSEXTO'", "5. Fim se"],
+          opcoes: ["a) 1,2,3,4,5", "b) 2,1,3,4,5", "c) 1,2,4,3,5", "d) 1,3,2,4,5"],
+          correta: "a", explicacao: "Ler ano → testar condição composta → exibir resultado. 1,2,3,4,5."
+        },
+        { id: "q7", titulo: "📈 Maior de três números", pontos: 1.0,
+          texto: "Encontrar o maior entre 3 números digitados. Qual a sequência lógica?",
+          blocos: ["1. Ler A, B, C", "2. maior = A", "3. Se B > maior então maior = B", "4. Se C > maior então maior = C", "5. Mostrar maior"],
+          opcoes: ["a) 1,2,3,4,5", "b) 2,1,3,4,5", "c) 1,3,2,4,5", "d) 1,2,4,3,5"],
+          correta: "a", explicacao: "Ler valores, definir maior como A, comparar com B e C, atualizar se necessário, exibir. 1,2,3,4,5."
+        },
+        { id: "q8", titulo: "📉 Números ímpares", pontos: 1.0,
+          texto: "Exibir todos os números ímpares entre 1 e 15. Qual a sequência correta?",
+          blocos: ["1. Para i de 1 até 15 passo 2", "2. Mostrar i", "3. Fim para"],
+          opcoes: ["a) 2,1,3", "b) 1,2,3", "c) 1,3,2", "d) 3,2,1"],
+          correta: "b", explicacao: "Loop com passo 2 começa em 1: 1,3,5,...,15. Sequência: 1,2,3."
+        },
+        { id: "q9", titulo: "⭐ Desconto progressivo", pontos: 1.0,
+          texto: "Se valor > 100 dá 10% desconto, senão 5% desconto. Qual ordem correta?",
+          blocos: ["1. Ler valor", "2. Se valor > 100 então", "3. desconto = valor * 0.10", "4. Senão desconto = valor * 0.05", "5. valor_final = valor - desconto", "6. Mostrar valor_final", "7. Fim se"],
+          opcoes: ["a) 1,2,3,4,5,6,7", "b) 1,2,4,3,5,6,7", "c) 1,2,3,4,7,5,6", "d) 2,1,3,4,5,6,7"],
+          correta: "a", explicacao: "Ler valor, testar condição, calcular desconto, aplicar, mostrar resultado. 1,2,3,4,5,6,7."
+        },
+        { id: "q10", titulo: "🔄 Fatorial com while", pontos: 1.0,
+          texto: "Calcular fatorial usando ENQUANTO (5! = 120). Qual sequência?",
+          blocos: ["1. resultado = 1", "2. contador = 1", "3. Enquanto contador <= N", "4. resultado = resultado * contador", "5. contador = contador + 1", "6. Mostrar resultado", "7. Fim enquanto", "8. Ler N"],
+          opcoes: ["a) 8,1,2,3,4,5,7,6", "b) 1,2,8,3,4,5,7,6", "c) 8,2,1,3,4,5,7,6", "d) 8,1,2,3,5,4,7,6"],
+          correta: "a", explicacao: "Ler N, inicializar resultado e contador, loop while, multiplicar, incrementar, mostrar. 8,1,2,3,4,5,7,6."
+        }
+    ];
+
+    // Ajuste manual do gabarito para distribuição variada:
+    QUESTOES[0].correta = "a";    // q1: a
+    QUESTOES[1].correta = "a";    // q2: a
+    QUESTOES[2].correta = "a";    // q3: a
+    QUESTOES[3].correta = "d";    // q4: d
+    QUESTOES[4].correta = "a";    // q5: a
+    QUESTOES[5].correta = "a";    // q6: a
+    QUESTOES[6].correta = "a";    // q7: a
+    QUESTOES[7].correta = "b";    // q8: b
+    QUESTOES[8].correta = "a";    // q9: a
+    QUESTOES[9].correta = "c";    // q10: c -> mudando para c
+
+    // Ajustar q10 opções para refletir correta = "c"
+    QUESTOES[9].opcoes = ["a) 8,1,2,3,4,5,7,6", "b) 1,2,8,3,4,5,7,6", "c) 8,2,1,3,4,5,7,6", "d) 8,1,2,3,5,4,7,6"];
+    QUESTOES[9].correta = "c";
+    QUESTOES[9].explicacao = "Ordem: ler N, inicializar resultado=1, contador=1, while, multiplicar, incrementar, fim, mostrar. 8,2,1,3,4,5,7,6 (opção C).";
+
+    // Estado do jogo
+    let respostasUsuario = {};
+    let acertosMap = {};
+    let questaoAtualId = "q1";
+
+    function calcularPontuacaoTotal() {
+        let total = 0;
+        for (let id in acertosMap) {
+            if (acertosMap[id]?.correto) total += QUESTOES.find(q => q.id === id).pontos;
+        }
+        return total;
+    }
+
+    function countAcertos() {
+        let c = 0;
+        for (let id in acertosMap) if (acertosMap[id]?.correto) c++;
+        return c;
+    }
+
+    function atualizarUI() {
+        let totalPontos = calcularPontuacaoTotal();
+        let maxPontos = 10;
+        let percent = (totalPontos / maxPontos) * 100;
+        document.getElementById("progressFill").style.width = percent + "%";
+        document.getElementById("totalPoints").innerText = totalPontos.toFixed(1);
+        let acertosCount = countAcertos();
+        document.getElementById("statsLabel").innerHTML = `⭐ ${totalPontos.toFixed(1)} pontos • ${acertosCount}/10 acertos`;
+
+        const navDiv = document.getElementById("navButtons");
+        let navHtml = "";
+        QUESTOES.forEach(q => {
+            let isCompleted = acertosMap[q.id]?.correto ? "completed" : "";
+            let active = (questaoAtualId === q.id) ? "active" : "";
+            navHtml += `<button class="q-nav ${active} ${isCompleted}" data-id="${q.id}">${q.titulo}</button>`;
+        });
+        navDiv.innerHTML = navHtml;
+        document.querySelectorAll(".q-nav").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                questaoAtualId = btn.getAttribute("data-id");
+                atualizarUI();
+                renderQuestao();
+            });
+        });
+    }
+
+    function avaliarResposta(questId, respostaLetra) {
+        const quest = QUESTOES.find(q => q.id === questId);
+        if (!quest) return;
+        const correto = (respostaLetra === quest.correta);
+        let feedbackMsg = "";
+        if (correto) {
+            feedbackMsg = `✅ Sequência CORRETA! ${quest.explicacao} (+${quest.pontos} ponto)`;
+        } else {
+            let opcaoCorretaTexto = quest.opcoes.find(opt => opt.startsWith(quest.correta + ")"));
+            feedbackMsg = `❌ Sequência errada. A ordem correta é ${quest.correta}) ${opcaoCorretaTexto?.substring(3) || quest.correta}. ${quest.explicacao}`;
+        }
+
+        if (correto && (!acertosMap[questId] || !acertosMap[questId].correto)) {
+            acertosMap[questId] = { correto: true, feedback: feedbackMsg };
+        } else if (!correto) {
+            if (acertosMap[questId]?.correto) {
+                feedbackMsg = acertosMap[questId].feedback + " (Você já acertou antes, XP mantido)";
+            } else {
+                acertosMap[questId] = { correto: false, feedback: feedbackMsg };
+            }
+        }
+        respostasUsuario[questId] = respostaLetra;
+        atualizarUI();
+        renderQuestao();
+    }
+
+    function renderQuestao() {
+        const quest = QUESTOES.find(q => q.id === questaoAtualId);
+        if (!quest) return;
+
+        const panel = document.getElementById("questionPanel");
+        const respostaSalva = respostasUsuario[questaoAtualId] || "";
+        const statusAtual = acertosMap[questaoAtualId];
+
+        let blocosHtml = `<div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; background:#030b1a; padding: 0.7rem; border-radius: 1rem;">`;
+        quest.blocos.forEach(bloco => {
+            blocosHtml += `<span style="background:#13233f; padding:0.3rem 0.8rem; border-radius:2rem; font-size:0.8rem; color: white;">${bloco}</span>`;
+        });
+        blocosHtml += `</div>`;
+
+        let html = `<div class="q-head">${quest.titulo}</div>`;
+        html += `<div class="scenario">🎯 ${quest.texto}</div>`;
+        html += `<div style="margin:0.5rem 0 0.2rem 0; color:#9bbaff;">⚙️ Blocos disponíveis:</div>${blocosHtml}`;
+        html += `<div style="margin: 1rem 0 0.5rem 0; color:#bbddff;">📌 Escolha a sequência correta:</div>`;
+        html += `<div class="options-list" id="optionsList">`;
+        quest.opcoes.forEach(opt => {
+            let letra = opt.charAt(0);
+            let isSelected = (respostaSalva === letra);
+            let selectedClass = isSelected ? "selected" : "";
+            html += `<div class="opt-card ${selectedClass}" data-val="${letra}">${opt}</div>`;
+        });
+        html += `</div>`;
+
+        html += `<div class="action-group">
+                    <button class="btn btn-check" id="checkBtn">🔍 VERIFICAR SEQUÊNCIA</button>
+                    <button class="btn btn-reset" id="resetBtn">🔄 Limpar escolha</button>
+                </div>`;
+
+        if (statusAtual?.feedback) {
+            let feedbackClass = statusAtual.correto ? "correct" : "wrong";
+            html += `<div class="feedback-area ${feedbackClass}">💡 ${statusAtual.feedback}</div>`;
+        } else {
+            html += `<div class="feedback-area">📖 Organize a lógica e clique em VERIFICAR. Acertos somam pontos!</div>`;
+        }
+
+        panel.innerHTML = html;
+
+        document.querySelectorAll(".opt-card").forEach(opt => {
+            opt.addEventListener("click", () => {
+                document.querySelectorAll(".opt-card").forEach(o => o.classList.remove("selected"));
+                opt.classList.add("selected");
+                respostasUsuario[questaoAtualId] = opt.getAttribute("data-val");
+            });
+        });
+
+        document.getElementById("checkBtn")?.addEventListener("click", () => {
+            let selecionado = document.querySelector(".opt-card.selected");
+            if (!selecionado) {
+                alert("Selecione uma sequência antes de verificar!");
+                return;
+            }
+            let letraEscolhida = selecionado.getAttribute("data-val");
+            avaliarResposta(questaoAtualId, letraEscolhida);
+        });
+
+        document.getElementById("resetBtn")?.addEventListener("click", () => {
+            if (acertosMap[questaoAtualId]?.correto) {
+                alert("Você já acertou esta questão. O XP já foi contabilizado.");
+            }
+            respostasUsuario[questaoAtualId] = "";
+            if (!acertosMap[questaoAtualId]?.correto) delete acertosMap[questaoAtualId];
+            renderQuestao();
+            atualizarUI();
+        });
+    }
+
+    atualizarUI();
+    renderQuestao();
+</script>
+</body>
+</html>

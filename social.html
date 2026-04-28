@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aprendendo Programação - Mini App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      font-size: 24px;
+    }
+
+    .destaque {
+      background: #e7f3ff;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 15px 0;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    input {
+      padding: 8px;
+      width: 70%;
+      margin: 10px 0;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #f9f9f9;
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>📱 Meu Primeiro App</h1>
+  
+  <div class="destaque">
+    <p>❤️ <span id="contadorCurtidas">0</span> curtidas</p>
+    <button onclick="curtir()">Curtir</button>
+  </div>
+
+  <div>
+    <input type="text" id="campoComentario" placeholder="Digite seu comentário">
+    <button onclick="adicionarComentario()">Comentar</button>
+  </div>
+
+  <ul id="listaComentarios">
+    <li>Seja bem-vindo! 🎉</li>
+  </ul>
+
+  <button onclick="limparTudo()">Limpar Comentários</button>
+</div>
+
+<script>
+  // ============================================
+  // VARIÁVEIS - Guardam informações na memória
+  // ============================================
+  let numeroCurtidas = 0;     // Guarda total de curtidas
+  let totalComentarios = 1;    // Guarda total de comentários
+
+  // ============================================
+  // FUNÇÃO 1: Curtir
+  // ============================================
+  function curtir() {
+    // VARIÁVEL sendo modificada
+    numeroCurtidas = numeroCurtidas + 1;  // Soma +1
+    
+    // CONDIÇÃO - Decide o que fazer
+    if (numeroCurtidas == 1) {
+      document.getElementById('contadorCurtidas').innerHTML = '1';
+    } else {
+      document.getElementById('contadorCurtidas').innerHTML = numeroCurtidas;
+    }
+  }
+
+  // ============================================
+  // FUNÇÃO 2: Adicionar Comentário
+  // ============================================
+  function adicionarComentario() {
+    // VARIÁVEL pegando o texto digitado
+    let texto = document.getElementById('campoComentario').value;
+    
+    // CONDIÇÃO - Verifica se não está vazio
+    if (texto == '') {
+      alert('Digite algo primeiro!');
+      return;  // Para a função aqui
+    }
+    
+    // VARIÁVEL totalComentarios sendo incrementada
+    totalComentarios = totalComentarios + 1;
+    
+    // Cria novo comentário na lista
+    let lista = document.getElementById('listaComentarios');
+    let novoItem = document.createElement('li');
+    novoItem.innerHTML = '💬 ' + texto;
+    lista.appendChild(novoItem);
+    
+    // Limpa o campo
+    document.getElementById('campoComentario').value = '';
+  }
+
+  // ============================================
+  // FUNÇÃO 3: Limpar Tudo
+  // ============================================
+  function limparTudo() {
+    // REPETIÇÃO - Remove um por um
+    let lista = document.getElementById('listaComentarios');
+    
+    while (lista.firstChild) {
+      lista.removeChild(lista.firstChild);
+    }
+    
+    // Adiciona mensagem padrão
+    let itemPadrao = document.createElement('li');
+    itemPadrao.innerHTML = 'Comentários limpos! ✨';
+    lista.appendChild(itemPadrao);
+    
+    // Zera as VARIÁVEIS
+    totalComentarios = 0;
+    alert('Tudo limpo!');
+  }
+
+</script>
+
+</body>
+</html>

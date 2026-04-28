@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🏆 DESAFIO PROGRAMAÇÃO - 100% OBJETIVO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0f1f 0%, #050a16 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .challenge-card {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(10, 18, 30, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(43, 110, 240, 0.4);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(95deg, #020c1a, #0a1a2f);
+            padding: 1.2rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 2px solid #2b6ef0;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #fff, #6bc9ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .header p {
+            color: #8aa9d6;
+            font-size: 0.75rem;
+        }
+
+        .reward {
+            background: #00000055;
+            border-radius: 2rem;
+            padding: 0.4rem 1.2rem;
+            text-align: center;
+            border-left: 3px solid #ffcd6b;
+        }
+
+        .reward span:first-child {
+            font-size: 0.7rem;
+            color: #ffdb8e;
+        }
+
+        .reward .xp-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffcd6b;
+        }
+
+        .progress-area {
+            background: #0a1120;
+            margin: 1rem 1.5rem 0 1.5rem;
+            border-radius: 2rem;
+            padding: 0.6rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .progress-bar {
+            flex: 3;
+            height: 10px;
+            background: #1e2a3a;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #2b6ef0, #21e6c1);
+            transition: width 0.3s ease;
+        }
+
+        .stats {
+            background: #0f182b;
+            padding: 0.2rem 1rem;
+            border-radius: 2rem;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .nav-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            padding: 1.2rem 1.5rem 0 1.5rem;
+            border-bottom: 1px solid #1f2e4a;
+        }
+
+        .nav-btn {
+            background: #111c2e;
+            border: none;
+            color: #bbd1ff;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.8rem;
+        }
+
+        .nav-btn.active {
+            background: #2b6ef0;
+            color: white;
+            box-shadow: 0 0 8px #2b6ef0;
+        }
+
+        .nav-btn.completed {
+            background: #1f6e43;
+            color: #d0ffd0;
+        }
+
+        .question-container {
+            margin: 1.5rem;
+            background: #0f172fd9;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid #2c4875;
+        }
+
+        .q-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #e2efff;
+            border-left: 5px solid #2b6ef0;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .q-text {
+            color: #c9ddff;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .option {
+            background: #0b1123;
+            border: 1px solid #2d3d60;
+            border-radius: 1rem;
+            padding: 0.7rem 1rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: #caddfc;
+        }
+
+        .option.selected {
+            background: #2b6ef0;
+            border-color: white;
+            color: white;
+        }
+
+        .option:hover:not(.selected) {
+            background: #1e2c4c;
+            transform: translateX(5px);
+        }
+
+        .numeric-input {
+            background: #0b1123;
+            border: 1px solid #2b6ef0;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            color: white;
+            font-size: 1rem;
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 2rem;
+            padding: 0.6rem 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #2b6ef0;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #3a4d74;
+            color: #eee;
+        }
+
+        .feedback {
+            color: #fff;
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            background: #071220cc;
+            font-size: 0.9rem;
+            border-left: 6px solid #ffb347;
+        }
+
+        .feedback.correct {
+            border-left-color: #2ecc71;
+            background: #0d2a1fcc;
+        }
+
+        .feedback.wrong {
+            border-left-color: #e67e22;
+            background: #2f1c0ecc;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.7rem;
+            color: #cbd1da;
+            border-top: 1px solid #19273f;
+        }
+
+        @media (max-width: 600px) {
+            .question-container {
+                margin: 1rem;
+                padding: 1rem;
+            }
+            .nav-btn {
+                padding: 0.3rem 0.8rem;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="challenge-card" id="app">
+    <div class="header">
+        <div>
+            <h1>🎯 DESAFIO DAS RECOMPENSAS</h1>
+            <p>10 questões • 100% objetivas • Acumule XP</p>
+        </div>
+        <div class="reward">
+            <span>🏆 TOTAL XP</span><br>
+            <span class="xp-value" id="totalXP">0</span> <span style="font-size:0.7rem;">/ 10.0</span>
+        </div>
+    </div>
+
+    <div class="progress-area">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="stats" id="statsText">⭐ 0/10 acertos</div>
+    </div>
+
+    <div class="nav-questions" id="navButtons"></div>
+
+    <div class="question-container" id="questionPanel"></div>
+    <footer>✅ Todas as questões são de múltipla escolha ou valor numérico exato. Acertando, o XP é garantido!</footer>
+</div>
+
+<script>
+    // ==================== GABARITO COMPLETO (FECHADO) ====================
+    const GABARITO = {
+        q1: { pontos: 1.0, correct: "a", text: "V – F – V", explanation: "Um algoritmo é sequência lógica de passos (V). Python é linguagem de ALTO nível (F). print exibe informações (V)." },
+        q2: { pontos: 1.0, correct: "a", text: "V – V – V", explanation: "!= significa diferente (V). 'for' é usado quando sabemos repetições (V). break interrompe laço (V)." },
+        q3: { pontos: 0.9, correct: "b", text: "Menor", explanation: "x=3, x>5 é falso, executa else → 'Menor'" },
+        q4: { pontos: 0.9, correct: "b", text: "Inteiro", explanation: "Inteiro é tipo de dado básico. Loop, condição são estruturas de controle, não tipos." },
+        q5: { pontos: 0.9, correct: "c", text: "def", explanation: "Em Python, a palavra-chave para definir função é 'def'." },
+        q6: { pontos: 0.9, correct: "b", text: "Utilizar nomes claros para variáveis", explanation: "Nomes claros é uma das principais boas práticas de programação." },
+        q7: { pontos: 1.1, correct: "10", numeric: true, explanation: "x = 4; x = x + 6 → 4 + 6 = 10" },
+        q8: { pontos: 1.1, correct: "a", text: "Testa se idade é maior ou igual a 18, se verdade mostra 'Maior de idade', senão mostra 'Menor de idade'", explanation: "A estrutura if/else avalia a condição idade >= 18. Se verdadeira, executa o primeiro bloco; caso contrário, executa o else." },
+        q9: { pontos: 1.1, correct: "b", text: "for i in range(1,6): print(i)", explanation: "range(1,6) gera números de 1 a 5. O loop for itera e print exibe cada valor." },
+        q10: { pontos: 1.1, correct: "a", text: "def dobro(n): return n * 2", explanation: "Definição correta da função: 'def' + nome + parâmetro + return com multiplicação." }
+    };
+
+    // Configuração completa das questões
+    const QUESTOES = [
+        { id: "q1", titulo: "Q1 - Algoritmos e Python", texto: "Marque a sequência CORRETA sobre: ( ) Algoritmo é sequência lógica. ( ) Python é baixo nível. ( ) print exibe na tela.", 
+          opcoes: ["a) V – F – V", "b) F – V – F", "c) V – V – F", "d) V – V – V", "e) F – F – V"], tipo: "mcq" },
+        { id: "q2", titulo: "Q2 - Operadores e Laços", texto: "Marque a sequência CORRETA: ( ) != significa diferente. ( ) 'for' usado quando sabemos repetições. ( ) break interrompe laço.",
+          opcoes: ["a) V – V – V", "b) V – F – V", "c) F – V – V", "d) V – V – F", "e) F – F – V"], tipo: "mcq" },
+        { id: "q3", titulo: "Q3 - Código Condicional", texto: "Qual a saída do código? x = 3 / if x > 5: print('Maior') else: print('Menor')",
+          opcoes: ["a) Maior", "b) Menor", "c) Erro", "d) Nada", "e) 3"], tipo: "mcq" },
+        { id: "q4", titulo: "Q4 - Tipo de Dado", texto: "Qual alternativa apresenta um tipo de dado BÁSICO?",
+          opcoes: ["a) Loop", "b) Inteiro", "c) Condição", "d) Programa", "e) Função"], tipo: "mcq" },
+        { id: "q5", titulo: "Q5 - Função em Python", texto: "Qual a forma CORRETA de criar uma função em Python?",
+          opcoes: ["a) function", "b) criarc", "c) def", "d) funcao", "e) iniciar"], tipo: "mcq" },
+        { id: "q6", titulo: "Q6 - Boas Práticas", texto: "Qual destas é uma boa prática de programação?",
+          opcoes: ["a) Não usar indentação", "b) Utilizar nomes claros para variáveis", "c) Escrever tudo em uma linha", "d) Não comentar o código", "e) Ignorar organização"], tipo: "mcq" },
+        { id: "q7", titulo: "Q7 - Variáveis", texto: "x = 4 / x = x + 6. Qual o valor FINAL de x? (Digite apenas o número)",
+          opcoes: null, tipo: "numeric", placeholder: "Digite o número" },
+        { id: "q8", titulo: "Q8 - Condicional if/else", texto: "Como funciona a estrutura: Se idade >= 18 → mostrar 'Maior de idade' / Senão → mostrar 'Menor de idade'?",
+          opcoes: ["a) Testa se idade é maior ou igual a 18, se verdade mostra 'Maior de idade', senão mostra 'Menor de idade'", "b) Mostra sempre 'Maior de idade'", "c) Mostra sempre 'Menor de idade'", "d) Ignora a condição", "e) Apenas repete o código"], tipo: "mcq" },
+        { id: "q9", titulo: "Q9 - Loop (Repetição)", texto: "Qual código exibe corretamente os números de 1 até 5?",
+          opcoes: ["a) for i in range(5): print(i)", "b) for i in range(1,6): print(i)", "c) for i in range(0,5): print(i)", "d) for i in range(5,1): print(i)", "e) while i<5: print(i)"], tipo: "mcq" },
+        { id: "q10", titulo: "Q10 - Função dobro", texto: "Qual função retorna CORRETAMENTE o dobro de um número?",
+          opcoes: ["a) def dobro(n): return n * 2", "b) def dobro(n): return n + 2", "c) function dobro(n) { return n*2 }", "d) def dobro(n): print(n*2)", "e) dobro = n -> n*2"], tipo: "mcq" }
+    ];
+
+    // Estado
+    let respostas = {};
+    let acertos = {}; // { q1: { correct, pontos, feedback } }
+    let questaoAtual = "q1";
+
+    function calcularTotalXP() {
+        let total = 0;
+        for (let id in acertos) {
+            if (acertos[id]?.correct) total += GABARITO[id].pontos;
+        }
+        return total;
+    }
+
+    function atualizarUI() {
+        let totalXP = calcularTotalXP();
+        let maxXP = 10.0;
+        let percent = (totalXP / maxXP) * 100;
+        document.getElementById("progressFill").style.width = percent + "%";
+        document.getElementById("totalXP").innerHTML = totalXP.toFixed(1);
+        let qtdAcertos = Object.values(acertos).filter(a => a?.correct).length;
+        document.getElementById("statsText").innerHTML = `⭐ ${totalXP.toFixed(1)} / 10 XP • ${qtdAcertos}/10 certas`;
+        
+        // Atualizar navegação
+        const navDiv = document.getElementById("navButtons");
+        let htmlNav = "";
+        QUESTOES.forEach(q => {
+            let completed = acertos[q.id]?.correct ? "completed" : "";
+            let active = questaoAtual === q.id ? "active" : "";
+            htmlNav += `<button class="nav-btn ${active} ${completed}" data-id="${q.id}">${q.titulo}</button>`;
+        });
+        navDiv.innerHTML = htmlNav;
+        
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                questaoAtual = btn.getAttribute("data-id");
+                atualizarUI();
+                renderizarQuestao();
+            });
+        });
+    }
+
+    function avaliarResposta(questId, resposta) {
+        const gab = GABARITO[questId];
+        let correto = false;
+        let feedbackMsg = "";
+        
+        if (!resposta || resposta.toString().trim() === "") {
+            feedbackMsg = "❌ Selecione ou digite uma resposta!";
+            correto = false;
+        } else {
+            if (gab.numeric) {
+                correto = (parseFloat(resposta) === 10);
+                if (correto) feedbackMsg = `✅ Correto! ${gab.explanation} (+${gab.pontos} XP)`;
+                else feedbackMsg = `❌ Incorreto. O valor correto é 10. ${gab.explanation}`;
+            } else {
+                let letraResposta = resposta.toString().toLowerCase().charAt(0);
+                correto = (letraResposta === gab.correct);
+                if (correto) feedbackMsg = `✅ Correto! Alternativa ${gab.correct.toUpperCase()}: ${gab.text || gab.explanation}. (+${gab.pontos} XP)`;
+                else feedbackMsg = `❌ Incorreto. A alternativa correta é ${gab.correct.toUpperCase()}: ${gab.text || gab.explanation}.`;
+            }
+        }
+        
+        if (correto && (!acertos[questId] || !acertos[questId].correct)) {
+            acertos[questId] = { correct: true, pontos: gab.pontos, feedback: feedbackMsg };
+        } else if (!correto) {
+            if (acertos[questId]?.correct) {
+                feedbackMsg = acertos[questId].feedback + " (Você já acertou esta questão - XP mantido)";
+            } else {
+                acertos[questId] = { correct: false, pontos: 0, feedback: feedbackMsg };
+            }
+        }
+        
+        respostas[questId] = resposta;
+        atualizarUI();
+        renderizarQuestao();
+    }
+
+    function renderizarQuestao() {
+        const quest = QUESTOES.find(q => q.id === questaoAtual);
+        if (!quest) return;
+        
+        const panel = document.getElementById("questionPanel");
+        let respostaSalva = respostas[questaoAtual] || "";
+        let statusAtual = acertos[questaoAtual];
+        
+        let html = `<div class="q-title">${quest.titulo}</div>`;
+        html += `<div class="q-text">${quest.texto}</div>`;
+        
+        if (quest.tipo === "mcq") {
+            html += `<div class="options" id="optionsArea">`;
+            quest.opcoes.forEach((opt, idx) => {
+                let letra = String.fromCharCode(97+idx);
+                let isSelected = (respostaSalva === letra);
+                let selectedClass = isSelected ? "selected" : "";
+                html += `<div class="option ${selectedClass}" data-value="${letra}">${opt}</div>`;
+            });
+            html += `</div>`;
+        } else if (quest.tipo === "numeric") {
+            html += `<input type="number" id="numericInput" class="numeric-input" placeholder="${quest.placeholder || "Digite o valor"}" value="${respostaSalva}">`;
+        }
+        
+        html += `<div class="buttons">
+                    <button class="btn btn-primary" id="verifyBtn">✓ VERIFICAR E GANHAR XP</button>
+                    <button class="btn btn-secondary" id="resetBtn">↺ Limpar resposta</button>
+                </div>`;
+        
+        if (statusAtual?.feedback) {
+            let feedbackClass = statusAtual.correct ? "correct" : "wrong";
+            html += `<div class="feedback ${feedbackClass}">💬 ${statusAtual.feedback}</div>`;
+        } else {
+            html += `<div class="feedback">📘 Selecione uma resposta e clique em VERIFICAR. Acertando, o XP é garantido.</div>`;
+        }
+        
+        panel.innerHTML = html;
+        
+        // Eventos
+        if (quest.tipo === "mcq") {
+            document.querySelectorAll(".option").forEach(opt => {
+                opt.addEventListener("click", () => {
+                    document.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+                    opt.classList.add("selected");
+                    respostas[questaoAtual] = opt.getAttribute("data-value");
+                });
+            });
+        } else if (quest.tipo === "numeric") {
+            const inputNum = document.getElementById("numericInput");
+            if (inputNum) {
+                inputNum.addEventListener("input", (e) => {
+                    respostas[questaoAtual] = e.target.value;
+                });
+            }
+        }
+        
+        document.getElementById("verifyBtn")?.addEventListener("click", () => {
+            let respostaFinal = "";
+            if (quest.tipo === "mcq") {
+                const selected = document.querySelector(".option.selected");
+                respostaFinal = selected ? selected.getAttribute("data-value") : "";
+            } else {
+                respostaFinal = document.getElementById("numericInput")?.value || "";
+            }
+            if (!respostaFinal && respostaFinal !== "0") {
+                alert("Por favor, selecione uma opção ou digite um valor!");
+                return;
+            }
+            avaliarResposta(questaoAtual, respostaFinal);
+        });
+        
+        document.getElementById("resetBtn")?.addEventListener("click", () => {
+            if (acertos[questaoAtual]?.correct) {
+                alert("Você já acertou esta questão. O XP já foi conquistado. Deseja apenas limpar a visualização?");
+            }
+            respostas[questaoAtual] = "";
+            if (!acertos[questaoAtual]?.correct) delete acertos[questaoAtual];
+            renderizarQuestao();
+            atualizarUI();
+        });
+    }
+    
+    // Inicialização
+    atualizarUI();
+    renderizarQuestao();
+</script>
+</body>
+</html>
